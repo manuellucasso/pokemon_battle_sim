@@ -1,5 +1,5 @@
 import random
-from data_loader import typewriter_print
+from server import network_print as typewriter_print
 
 class BattleStates:
     

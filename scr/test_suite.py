@@ -1,6 +1,7 @@
 from pokemon import Pokemon
 from move import Move
-from data_loader import MOVES_LIBRARY,typewriter_print
+from data_loader import MOVES_LIBRARY
+from server import network_print as typewriter_print
 from trainer import Trainer
 from battle import Battle
 

@@ -50,10 +50,18 @@ def generate_full_learnset_csv(pokemon_list):
     all_tm_data = []
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
+    special_urls = {
+        "Nidoran♀": "nidoran-f",
+        "Nidoran♂": "nidoran-m",
+        "Farfetch'd": "farfetchd",
+        "Mr. Mime": "mr-mime",
+    }
+
     for name in pokemon_list:
         print(f"Fetching data for: {name}...")
+        slug = special_urls.get(name, name.lower())
         # URLs on PokemonDB are typically lowercase
-        url = f"https://pokemondb.net/pokedex/{name.lower()}"
+        url = f"https://pokemondb.net/pokedex/{slug}/moves/1"
         
         try:
             response = requests.get(url, headers=headers)

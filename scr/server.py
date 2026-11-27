@@ -1,32 +1,56 @@
 import socket
+import sys
+import time
+from ui_utils import typewriter_print
 
-def initiate_server():
-    # 1. Create the connection tunnel (Socket)
-    servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    
-    # 2. Define the IP and Port. 
-    # Using '0.0.0.0' means the server will listen on all available network interfaces.
-    # Port 5050 is an arbitrary port number that is usually free.
-    servidor.bind(('0.0.0.0', 5050))
-    
-    # 3. Start listening for incoming connections...
-    servidor.listen()
-    print("Server started! Waiting for player 2...")
-    
-    # 4. Accept the connection when the client (Vinicius) connects
-    connection, address = servidor.accept()
-    print(f"Opponent connected from IP: {address}")
-    
-    # 5. Conversation loop (Simulating a turn's input)
-    while True:
-        # Ask for your input via keyboard
-        your_action = input("You: ")
-        connection.send(your_action.encode('utf-8')) # Send it to the opponent
-        
-        # Wait for the opponent's response
-        print("Waiting for the opponent's turn...")
-        opponent_action = connection.recv(1024).decode('utf-8')
-        print(f"Opponent: {opponent_action}")
+# Global variable to hold the network socket
+# It starts as None so the game works perfectly offline
+NETWORK_CONNECTION = None
 
-if __name__ == "__main__":
-    initiate_server()
+def set_network_connection(connection):
+    """
+    Allows the main battle engine to plug the network socket in here.
+    """
+    global NETWORK_CONNECTION
+    NETWORK_CONNECTION = connection
+
+def start_server(host='0.0.0.0', port=5050):
+    """
+    Creates the TCP socket, waits for the remote player to connect,
+    and registers the connection globally.
+    """
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.bind((host, port))
+    server.listen()
+    
+    print("Waiting for Vinicius (or the test client) to connect...")
+    connection, address = server.accept()
+    print(f"Player connected from {address}!")
+    
+    set_network_connection(connection)
+    return connection
+
+def network_print(text, delay=0.03, is_me=True, broadcast=True):
+    """
+    Prints text with a typewriter effect based on visibility flags.
+    
+    - broadcast=True: Shows on both Screen 1 and Screen 2.
+    - broadcast=False & is_me=True: Shows ONLY on Screen 1 (Host).
+    - broadcast=False & is_me=False: Shows ONLY on Screen 2 (Client).
+    """
+    show_local = broadcast or (not broadcast and is_me)
+    show_remote = broadcast or (not broadcast and not is_me)
+
+    # --- Screen 1 (Local/Host) ---
+    if show_local:
+        typewriter_print(text, delay=delay)
+
+    # --- Screen 2 (Remote/Client) ---
+    global NETWORK_CONNECTION
+    if NETWORK_CONNECTION and show_remote:
+        try:
+            message = f"PRINT|{text}\n"
+            NETWORK_CONNECTION.send(message.encode('utf-8'))
+            time.sleep(0.05) 
+        except Exception:
+            pass

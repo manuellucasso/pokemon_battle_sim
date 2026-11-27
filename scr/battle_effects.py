@@ -1,5 +1,6 @@
 import random
-from data_loader import MOVES_LIBRARY, typewriter_print
+from data_loader import MOVES_LIBRARY
+from server import network_print as typewriter_print
 
 class BattleEffectsMixin:
     

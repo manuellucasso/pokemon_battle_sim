@@ -1,5 +1,7 @@
-from data_loader import typewriter_print, GLOBAL_POKEMON_DATA
+from data_loader import GLOBAL_POKEMON_DATA
+from server import network_print as typewriter_print
 from pokemon import Pokemon
+
 class Trainer:
     def __init__(self, name, is_local=True):
         """

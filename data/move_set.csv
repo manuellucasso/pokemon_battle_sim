@@ -141,7 +141,7 @@ Super Fang,Normal,0,90,10,Physical,Halves current HP
 Supersonic,Normal,0,55,20,Status,Causes confusion
 Surf,Water,95,100,15,Special,None
 Swift,Normal,60,100,20,Special,Never misses
-Sword Dance,Normal,0,100,30,Status,Sharply raise Attack
+Swords Dance,Normal,0,100,30,Status,Sharply raise Attack
 Tackle,Normal,35,95,35,Physical,None
 Tail Whip,Normal,0,100,30,Status,Lower Defense
 Take Down,Normal,90,85,20,Physical,Recoil damage

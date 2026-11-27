@@ -1,5 +1,6 @@
 import random
-from data_loader import MOVES_LIBRARY, typewriter_print, set_network_connection
+from data_loader import MOVES_LIBRARY
+from server import network_print as typewriter_print, set_network_connection
 from battle_effects import BattleEffectsMixin
 from battle_states import BattleStates
 

@@ -1,15 +1,7 @@
-from http import client
 import socket
 import sys
 import time
-
-def typewriter_print(text, delay=0.03):
-    """Prints text one character at a time for the RPG feel on the client side."""
-    for char in text:
-        sys.stdout.write(char)
-        sys.stdout.flush()
-        time.sleep(delay)
-    print() # New line at the end
+from ui_utils import typewriter_print
 
 
 def start_client():
@@ -56,6 +48,14 @@ def start_client():
                     elif action_type == "CHOOSE_POKEMON":
                         poke_choice = input()
                         client.send(poke_choice.encode('utf-8'))
+
+                    elif action_type == "CHOOSE_POKEMON_BY_INDEX":
+                        idx = input("Enter Pokemon index: ")
+                        client.send(idx.encode('utf-8'))
+
+                    elif action_type == "CHOOSE_LEVEL":
+                        lvl = input("Set Battle Level: ")
+                        client.send(lvl.encode('utf-8'))        
                     
     except ConnectionRefusedError:
         typewriter_print("Could not find the server. Has the Host already started the match?")

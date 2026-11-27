@@ -1,7 +1,7 @@
 import random
 from move import Move
 from move_manager import MoveManager
-from data_loader import typewriter_print
+from server import network_print as typewriter_print
 
 class Pokemon:
     def __init__(self, POKEMON_DATA, level, status_conditions=None):
